@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block header_actions %}
+  <button class="btn btn-ghost" onclick="window.location.href='/login'">
+    Back to login
+  </button>
+{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">Create your account</div>
+      <div class="card-subtitle">
+        Use your email and password so your scans are stored under your name.
+      </div>
+    </div>
+
+    <form id="register-form">
+      <div class="field">
+        <label for="reg-email">Email address</label>
+        <input
+          id="reg-email"
+          type="email"
+          class="input"
+          placeholder="you@example.com"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="reg-password">Password</label>
+        <input
+          id="reg-password"
+          type="password"
+          class="input"
+          placeholder="At least 6 characters"
+          minlength="6"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <button id="register-submit" type="submit" class="btn btn-primary">
+          Create account
+        </button>
+      </div>
+
+      <div id="register-message" class="helper-text"></div>
+    </form>
+
+    <div class="helper-text" style="margin-top: 10px">
+      Already registered?
+      <a href="/login" class="muted-link">Login</a>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    window.APP_ON_REGISTER && window.APP_ON_REGISTER();
+  </script>
+{% endblock %}
+
+

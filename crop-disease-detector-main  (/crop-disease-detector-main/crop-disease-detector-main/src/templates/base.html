@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crop Disease Detector</title>
+    <style>
+      :root {
+        --bg: #020617;
+        --bg-card: #020617;
+        --border-subtle: #1f2937;
+        --accent: #22c55e;
+        --accent-soft: rgba(34, 197, 94, 0.1);
+        --danger: #ef4444;
+        --text: #e5e7eb;
+        --text-soft: #9ca3af;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: radial-gradient(circle at top, #0f172a 0, #020617 55%);
+        color: var(--text);
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+      }
+
+      .app-shell {
+        flex: 1;
+        max-width: 1040px;
+        padding: 32px 16px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        background: radial-gradient(circle at 30% 0, #bbf7d0, #22c55e 45%, #14532d);
+        box-shadow:
+          0 0 0 1px rgba(15, 23, 42, 0.9),
+          0 18px 40px rgba(22, 163, 74, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ecfdf5;
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand-title {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .brand-subtitle {
+        font-size: 12px;
+        color: var(--text-soft);
+      }
+
+      .main-layout {
+        display: flex;
+        justify-content: center;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 460px;
+        padding: 24px 22px 22px;
+        border-radius: 20px;
+        background: radial-gradient(circle at top left, #020617 0, #020617 55%);
+        border: 1px solid rgba(30, 64, 175, 0.7);
+        box-shadow:
+          0 18px 36px rgba(15, 23, 42, 0.9),
+          0 0 0 1px rgba(15, 23, 42, 1);
+      }
+
+      .card-wide {
+        max-width: none;
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 20px;
+      }
+
+      .card-header {
+        margin-bottom: 18px;
+      }
+
+      .card-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .card-subtitle {
+        font-size: 13px;
+        color: var(--text-soft);
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 12px;
+      }
+
+      .field label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-soft);
+      }
+
+      .input,
+      .file-input {
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        padding: 9px 13px;
+        font-size: 13px;
+        background: rgba(15, 23, 42, 0.94);
+        color: var(--text);
+        outline: none;
+        transition:
+          border-color 0.16s ease,
+          box-shadow 0.16s ease,
+          background 0.16s ease;
+      }
+
+      .input:focus,
+      .file-input:focus-within {
+        border-color: rgba(34, 197, 94, 0.8);
+        box-shadow:
+          0 0 0 1px rgba(15, 23, 42, 0.9),
+          0 0 0 1px rgba(34, 197, 94, 0.5);
+        background: rgba(15, 23, 42, 0.98);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background 0.16s ease,
+          box-shadow 0.16s ease,
+          transform 0.1s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        border-color: rgba(34, 197, 94, 0.6);
+        color: #ecfdf5;
+        box-shadow:
+          0 12px 30px rgba(34, 197, 94, 0.55),
+          0 0 0 1px rgba(15, 23, 42, 0.9);
+      }
+
+      .btn-secondary {
+        background: rgba(15, 23, 42, 0.9);
+        border-color: rgba(148, 163, 184, 0.5);
+        color: var(--text-soft);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border-color: transparent;
+        color: var(--text-soft);
+        padding-inline: 6px;
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: default;
+        box-shadow: none;
+      }
+
+      .btn:not(:disabled):hover {
+        transform: translateY(-1px);
+        filter: brightness(1.03);
+      }
+
+      .helper-text {
+        font-size: 12px;
+        color: var(--text-soft);
+      }
+
+      .error-text {
+        font-size: 12px;
+        color: #fecaca;
+      }
+
+      .success-text {
+        font-size: 12px;
+        color: #bbf7d0;
+      }
+
+      .muted-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .muted-link:hover {
+        text-decoration: underline;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        background: rgba(15, 23, 42, 0.9);
+        color: var(--text-soft);
+      }
+
+      .pill-accent {
+        border-color: rgba(34, 197, 94, 0.6);
+        background: var(--accent-soft);
+        color: #bbf7d0;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .history-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 320px;
+        overflow-y: auto;
+      }
+
+      .history-item {
+        border-radius: 12px;
+        padding: 9px 11px;
+        background: rgba(15, 23, 42, 0.96);
+        border: 1px solid rgba(30, 64, 175, 0.7);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 13px;
+      }
+
+      .history-meta {
+        font-size: 11px;
+        color: var(--text-soft);
+      }
+
+      @media (max-width: 880px) {
+        .card-wide {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .app-shell {
+          padding-top: 20px;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header>
+        <div class="brand">
+          <div class="brand-icon">CD</div>
+          <div class="brand-text">
+            <div class="brand-title">Crop Disease Detector</div>
+            <div class="brand-subtitle">
+              ML‑powered leaf diagnosis and history
+            </div>
+          </div>
+        </div>
+        {% block header_actions %}{% endblock %}
+      </header>
+
+      <div class="main-layout">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
+

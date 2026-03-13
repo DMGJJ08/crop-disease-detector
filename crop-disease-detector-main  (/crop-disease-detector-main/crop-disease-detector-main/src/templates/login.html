@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block header_actions %}
+  <button class="btn btn-ghost" onclick="window.location.href='/register'">
+    Create account
+  </button>
+{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">Welcome back</div>
+      <div class="card-subtitle">
+        Sign in to run crop scans and review your leaf history.
+      </div>
+    </div>
+
+    <form id="login-form">
+      <div class="field">
+        <label for="login-email">Email address</label>
+        <input
+          id="login-email"
+          type="email"
+          class="input"
+          placeholder="you@example.com"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input
+          id="login-password"
+          type="password"
+          class="input"
+          placeholder="••••••••"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <button id="login-submit" type="submit" class="btn btn-primary">
+          Sign in
+        </button>
+      </div>
+
+      <div id="login-message" class="helper-text"></div>
+    </form>
+
+    <div class="helper-text" style="margin-top: 10px">
+      No account yet?
+      <a href="/register" class="muted-link">Create one</a>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    window.APP_ON_LOGIN && window.APP_ON_LOGIN();
+  </script>
+{% endblock %}
+
+

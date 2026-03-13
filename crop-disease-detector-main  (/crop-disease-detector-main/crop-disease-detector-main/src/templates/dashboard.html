@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block header_actions %}
+  <div class="pill pill-accent">Signed in</div>
+  <button id="logout-btn" type="button" class="btn btn-secondary">
+    Logout
+  </button>
+{% endblock %}
+
+{% block content %}
+  <section class="card card-wide">
+    <div>
+      <div class="card-header">
+        <div class="card-title">New crop scan</div>
+        <div class="card-subtitle">
+          Upload a close-up photo of a rice, corn, or pepper leaf to detect
+          possible disease.
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-accent">TensorFlow model</span>
+          <span class="pill">Per‑user scan history</span>
+        </div>
+      </div>
+
+      <form id="scan-form" enctype="multipart/form-data">
+        <div class="field">
+          <label for="scan-image">Leaf image</label>
+          <input
+            id="scan-image"
+            name="image"
+            type="file"
+            accept="image/*"
+            class="file-input"
+            required
+          />
+          <div class="helper-text">
+            Use a clear leaf photo taken in good light, filling most of the
+            frame.
+          </div>
+        </div>
+
+        <div class="field">
+          <button id="scan-submit" type="submit" class="btn btn-primary">
+            Run scan
+          </button>
+        </div>
+
+        <div id="scan-message" class="helper-text"></div>
+      </form>
+
+      <div id="scan-result" class="pill-row" style="margin-top: 10px"></div>
+    </div>
+
+    <div>
+      <div class="card-header" style="margin-bottom: 10px">
+        <div class="card-title">Scan history</div>
+        <div class="card-subtitle">
+          Recent predictions stored in the SQLite database for this user.
+        </div>
+      </div>
+
+      <div id="history-container">
+        <p class="helper-text">No scans yet. Upload a leaf image to begin.</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    window.APP_ON_DASHBOARD && window.APP_ON_DASHBOARD();
+  </script>
+{% endblock %}
+
+
